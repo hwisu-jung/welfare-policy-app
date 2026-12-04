@@ -7,6 +7,8 @@
 
 ## 제 역할과 변경 기록
 
+제가 맡은 부분은 **공공 API에서 받아온 정책이 앱의 목록에 표시되도록 연결하는 일**이었습니다. [홈 화면 API 연동 커밋](https://github.com/hwisu-jung/welfare-policy-app/commit/0851f541e48aa373f104dd47ba3a6cf2981c66a4)에서 실제 변경을 먼저 확인할 수 있습니다.
+
 | 담당 | 작업 | 확인 링크 |
 | --- | --- | --- |
 | 공공 API 연동 | 복지정책 API 요청과 응답 파싱 오류 수정 | [API 연동 변경](https://github.com/hwisu-jung/welfare-policy-app/commit/24f6052e8fc2b62bd69707e677f080ae1f4d1421) |

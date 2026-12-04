@@ -5,6 +5,12 @@
 **팀 비상구V2 · 정휘수(백엔드·데이터 연동) · 2025**  
 [팀 원본 저장소](https://github.com/cjm0423/2025SW/tree/dev) · [프로필로 돌아가기](https://github.com/hwisu-jung)
 
+## 시연 화면
+
+<img src="docs/images/policy-recommendation-demo.png" alt="사용자 조건에 따른 정책 후보와 추천 이유" width="320">
+
+경진대회 시연 화면입니다. 예시 조건을 입력하면 정책 후보와 추천 이유를 함께 보여줍니다.
+
 ## 제 역할과 변경 기록
 
 제가 맡은 부분은 **공공 API에서 받아온 정책이 앱의 목록에 표시되도록 연결하는 일**이었습니다. [홈 화면 API 연동 커밋](https://github.com/hwisu-jung/welfare-policy-app/commit/0851f541e48aa373f104dd47ba3a6cf2981c66a4)에서 실제 변경을 먼저 확인할 수 있습니다.

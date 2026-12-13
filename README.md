@@ -21,6 +21,32 @@
 | Firestore | 정책 정보의 저장 형식과 관련 오류 수정 | [Firestore 모델 변경](https://github.com/hwisu-jung/welfare-policy-app/commit/a8c7342c39076d744a8eaa4f288c16cf1d45ee77) |
 | 앱 데이터 연결 | 홈 화면에 정책 데이터를 연결하고 지역별 목록에 결과가 표시되는 방식 개선 | [홈 API 연동](https://github.com/hwisu-jung/welfare-policy-app/commit/0851f541e48aa373f104dd47ba3a6cf2981c66a4) · [지역별 정책 흐름](https://github.com/hwisu-jung/welfare-policy-app/commit/9850b68f525aae12b553c520ed1d9eb48da8dc89) |
 
+## 시스템 아키텍처
+
+정책을 가져와 저장하는 흐름은 공통이고, **홈 추천과 챗봇 추천은 서로 다른 방식**으로 동작합니다.
+
+```mermaid
+flowchart TD
+    API["복지로 공공데이터 기반 정책 API"]
+    SYNC["Android · Retrofit으로 지역별 정책 수집"]
+    STORE[("Firestore · 정책 데이터")]
+    HOME["홈 · 사용자 조건에 따라 정책 점수 계산"]
+    REGION["지역별 목록 · 정책 조회"]
+    CHAT["챗봇 · 사용자 질문과 정책 후보"]
+    AI["Gemini API · 챗봇 추천 응답 생성"]
+    RESULT["챗봇 · 추천 카드와 정책 상세 연결"]
+
+    API --> SYNC
+    SYNC -->|"정책 정보 변환 후 저장"| STORE
+    STORE --> HOME
+    STORE --> REGION
+    STORE --> CHAT
+    CHAT --> AI
+    AI --> RESULT
+```
+
+**코드 확인:** [정책 수집·저장](app/src/main/java/com/example/exitsw/WelfareApiToFirebase.kt) · [홈·지역 목록 및 추천 점수](app/src/main/java/com/example/exitsw/main/MainViewModel.kt) · [챗봇 추천](app/src/main/java/com/example/exitsw/fragment_chatbot.kt)
+
 ## 정책을 가져와 추천하기까지
 
 1. 복지로 공공 API에서 정책을 읽고, 앱이 사용하는 정책 정보로 정리합니다.

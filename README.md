@@ -9,25 +9,7 @@
 
 홈은 사용자 조건으로 추천 점수를 계산하고, 챗봇은 정책 후보로 Gemini 추천 응답을 만듭니다.
 
-```mermaid
-flowchart TD
-    API["복지로 공공데이터 기반 정책 API"]
-    SYNC["Android · Retrofit으로 지역별 정책 수집"]
-    STORE[("Firestore · 정책 데이터")]
-    HOME["홈 · 사용자 조건에 따라 정책 점수 계산"]
-    REGION["지역별 목록 · 정책 조회"]
-    CHAT["챗봇 · 사용자 질문과 정책 후보"]
-    AI["Gemini API · 챗봇 추천 응답 생성"]
-    RESULT["챗봇 · 추천 카드와 정책 상세 연결"]
-
-    API --> SYNC
-    SYNC -->|"정책 정보 변환 후 저장"| STORE
-    STORE --> HOME
-    STORE --> REGION
-    STORE --> CHAT
-    CHAT --> AI
-    AI --> RESULT
-```
+![시스템 아키텍처 구조도](docs/images/architecture.png)
 
 **코드 확인:** [정책 수집·저장](app/src/main/java/com/example/exitsw/WelfareApiToFirebase.kt) · [홈·지역 목록 및 추천 점수](app/src/main/java/com/example/exitsw/main/MainViewModel.kt) · [챗봇 추천](app/src/main/java/com/example/exitsw/fragment_chatbot.kt)
 

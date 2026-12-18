@@ -25,7 +25,9 @@
 
 ### 트러블슈팅: 응답 필드명이 달라 목록이 비던 문제
 
-복지로 응답은 `servNm`·`servId`·`ctpvNm`처럼 줄인 필드명으로 내려오는데, 처음 만든 DTO는 `serviceName`·`region` 같은 읽기 쉬운 이름을 쓰고 있었습니다. 그대로 두면 정책 이름·지역·요약이 모두 비어 들어와 홈 카드가 빈 채로 나오고, 지역별 정책 개수도 전부 0으로 표시됩니다. 응답에 실제로 내려오는 필드명을 코드와 대조해 `@SerializedName`으로 매핑을 맞추고, 한 번에 받아올 양을 정하는 `numOfRows`도 함께 넘기도록 고쳤습니다. ([변경 커밋](https://github.com/hwisu-jung/welfare-policy-app/commit/24f6052e8fc2b62bd69707e677f080ae1f4d1421))
+- **문제** — 복지로 응답은 `servNm`·`servId`·`ctpvNm`처럼 줄인 필드명으로 내려오는데, 처음 만든 DTO는 `serviceName`·`region` 같은 읽기 쉬운 이름을 쓰고 있었습니다. 그대로 두면 정책 이름·지역·요약이 모두 비어 들어와 홈 카드가 빈 채로 나오고, 지역별 정책 개수도 전부 0으로 표시됩니다.
+- **해결** — 응답에 실제로 내려오는 필드명을 코드와 대조해 `@SerializedName`으로 매핑을 맞추고, 한 번에 받아올 양을 정하는 `numOfRows`도 함께 넘기도록 고쳤습니다.
+- **결과** — 정책 이름·지역·요약이 빈 값 없이 들어오고, 지역별 정책 개수도 0이 아닌 값으로 집계됩니다. ([변경 커밋](https://github.com/hwisu-jung/welfare-policy-app/commit/24f6052e8fc2b62bd69707e677f080ae1f4d1421))
 
 ## 시연 화면
 

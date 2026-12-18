@@ -3,7 +3,7 @@
 전국 17개 시·도의 복지서비스 중 내 조건에 맞는 정책 후보와 추천 이유를 보여주는 Android 앱입니다.
 
 **팀 비상구V2 · 정휘수(백엔드·데이터 연동) · 2025**  
-[팀 원본 저장소](https://github.com/cjm0423/2025SW/tree/dev) · [프로필로 돌아가기](https://github.com/hwisu-jung)
+[팀 원본 저장소](https://github.com/cjm0423/2025SW) · [프로필로 돌아가기](https://github.com/hwisu-jung)
 
 ## 시스템 아키텍처
 
